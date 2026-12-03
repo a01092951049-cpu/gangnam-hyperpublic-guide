@@ -4,71 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>게시글 관리 | 강남 하이퍼블릭 가이드</title>
-  <link rel="stylesheet" href="/style.css?v=9">
-  <style>
-    .workspace { max-width: 1080px; }
-    .workspace h1 { margin: 0; }
-    .workspace [hidden] { display: none; }
-    .workspace button:disabled { cursor: wait; opacity: .55; }
-    .bar, .filters, .editor-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-    .bar { justify-content: space-between; }
-    .access { background: #eee7d8; border-radius: 12px; margin: 22px 0 12px; padding: 12px 18px; }
-    .access label, .filters label { flex: 1; min-width: 200px; }
-    .filters label { margin: 0; }
-    .filters select { padding: 10px; border: 1px solid #b9b4a9; border-radius: 5px; font: inherit; }
-    #post-list { list-style: none; padding: 0; display: grid; gap: 8px; }
-    .post-row { width: 100%; display: flex; justify-content: space-between; align-items: start; gap: 12px; text-align: left; margin: 0; padding: 14px 16px; font-size: 16px; }
-    .post-row span:first-child { overflow-wrap: anywhere; }
-    .post-row .tag { white-space: nowrap; }
-    #post-editor input, #post-editor textarea { width: 100%; }
-    #post-editor textarea { display: block; resize: vertical; }
-    #post-status { min-height: 1.65em; }
-  </style>
-  <script src="/admin-posts.js?v=2" defer></script>
+  <title>가이드 게시글 관리</title>
 </head>
 <body>
-  <header><a class="brand" href="/">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a><nav aria-label="관리 메뉴"><a href="/admin2">업소 정보 관리</a><a href="/posts">공개 글 목록</a></nav></header>
-  <main class="workspace">
-    <section id="posts">
-      <div class="bar"><h1>게시글 관리</h1><button type="button" id="new-post">새 글 작성</button></div>
-      <form class="access bar" id="post-access">
-        <label>관리자 비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit" id="load-posts">게시글 불러오기</button>
-      </form>
-      <p id="post-status" role="status"></p>
-      <div id="post-browser">
-        <div class="filters">
-          <label>제목 검색<input type="search" id="post-search"></label>
-          <label>공개 상태
-            <select id="post-filter"><option value="all">전체</option><option value="public">공개</option><option value="draft">초안</option></select>
-          </label>
-        </div>
-        <ul id="post-list"></ul>
-      </div>
-      <article id="post-panel" hidden>
-        <div class="bar">
-          <h2 id="editor-title">새 글</h2>
-          <button class="outline" type="button" id="back-to-posts">목록으로</button>
-        </div>
-        <form id="post-editor">
-          <label>제목<input name="title" required maxlength="120"></label>
-          <label>본문<textarea name="body" required maxlength="20000" rows="14"></textarea></label>
-          <button class="outline" type="button" id="insert-link">링크 삽입</button>
-          <div id="link-fields" hidden>
-            <label>표시 문구<input id="link-label"></label>
-            <label>연결 주소<input id="link-url" placeholder="/venues/running-rabbit/"></label>
-            <button type="button" id="apply-link">본문에 넣기</button>
-            <button class="outline" type="button" id="cancel-link">취소</button>
-          </div>
-          <div class="editor-actions">
-            <button class="outline" type="submit" value="draft">초안 저장</button>
-            <button type="submit" value="publish">공개 발행</button>
-            <a id="view-post" href="/posts" hidden>공개 글 보기 ↗</a>
-          </div>
-        </form>
-      </article>
-    </section>
-  </main>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    if (!window.CMS) {
+      document.body.append('게시글 편집기를 불러오지 못했습니다. 페이지를 새로고침하세요.');
+    } else {
+      CMS.init({ config: {
+        load_config_file: false,
+        locale: 'ko',
+        site_url: 'https://gangnam-hyperpublic-guide.pages.dev',
+        display_url: 'https://gangnam-hyperpublic-guide.pages.dev/posts',
+        backend: {
+          name: 'github',
+          repo: 'a01092951049-cpu/gangnam-hyperpublic-guide',
+          branch: 'main',
+          base_url: 'https://gangnam-cms-auth.alsdnr6315.workers.dev',
+          auth_endpoint: 'auth'
+        },
+        media_folder: 'public/cms-media',
+        public_folder: '/cms-media',
+        collections: [{
+          name: 'posts',
+          label: '게시글 관리',
+          folder: 'public/cms-posts',
+          create: true,
+          extension: 'json',
+          format: 'json',
+          slug: '{{year}}-{{month}}-{{day}}-{{slug}}',
+          editor: { preview: false },
+          fields: [
+            { name: 'title', label: '제목', widget: 'string' },
+            { name: 'date', label: '작성일', widget: 'datetime' },
+            { name: 'image', label: '대표 이미지', widget: 'image', required: false },
+            { name: 'body', label: '본문', widget: 'markdown', hint: '가이드 안의 페이지는 /venues/elite/ 같은 주소로 연결할 수 있습니다.' }
+          ]
+        }]
+      } });
+    }
+  </script>
 </body>
 </html>
