@@ -1,18 +1,74 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>관리자 미리보기 | 강남 하이퍼블릭 가이드</title><link rel="stylesheet" href="style.css?v=9"></head><body><header><a class="brand" href="index.html">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a><nav aria-label="관리 메뉴"><a href="#venue-admin">업소 정보</a><a href="#posts">게시글 관리</a><a href="index.html">메인으로</a></nav></header><main><section id="venue-admin"><h1>업소 정보 관리</h1><p>관리자 비밀번호로 서버에 저장합니다. 공개 동의를 받은 업무 정보만 입력하세요.</p><label>관리자 비밀번호<input id="password" type="password" autocomplete="current-password"></label><div id="list"></div><article><form id="editor"><div id="fields"></div><button type="submit">저장</button><button type="button" id="new">새 업소</button><button type="button" id="remove">삭제</button></form></article></section><section id="posts">
-  <h2>게시글 관리</h2>
-  <p>위의 관리자 비밀번호를 입력한 다음 게시글을 불러오세요.</p>
-  <button type="button" id="load-posts">게시글 불러오기</button>
-  <button type="button" id="new-post">새 글</button>
-  <a class="outline" href="/posts">공개 글 목록</a>
-  <p id="post-status" role="status"></p>
-  <div id="post-list"></div>
-  <article>
-    <form id="post-editor">
-      <label>제목<input name="title" required maxlength="120"></label>
-      <label>본문<textarea name="body" required maxlength="20000" rows="12" style="width:100%"></textarea></label>
-      <button type="submit" value="draft">초안 저장</button>
-      <button type="submit" value="publish">공개 발행</button>
-    </form>
-  </article>
-</section>
-<script src="/admin-posts.js" defer></script></main><script src="data.js?v=5"></script><script>let data=loadVenues(),idx=-1;const fields={name:'업소명',slug:'영문 식별자',address:'업소 주소',addressDetail:'상세 주소 및 층수',description:'업소 소개',first:'1부 주대 (원)',second:'2부 주대 (원)',tc:'TC (원 및 단위)',room:'룸티 (원)',hours:'영업시간',status:'확인 상태',date:'정보 확인일',staff:'공개 영업진 이름',contact:'공개 업무 연락처',website:'공식 홈페이지 URL'};const form=document.getElementById('editor');for(const [k,v] of Object.entries(fields)){const l=document.createElement('label');l.textContent=v;const i=document.createElement('input');i.name=k;i.required=['name','slug'].includes(k);l.append(i);document.getElementById('fields').append(l)}function edit(n){idx=n;for(const k of Object.keys(fields))form.elements[k].value=data[n]?.[k]||''}function list(){const el=document.getElementById('list');el.replaceChildren();data.forEach((v,n)=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>edit(n);el.append(b)})}async function save(){const r=await fetch('/api/venues',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+document.getElementById('password').value},body:JSON.stringify(data)});if(!r.ok){alert('저장 실패: '+r.status);return}list();alert('서버 저장 완료')}form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));if(idx<0){data.push(v);idx=data.length-1}else data[idx]={...data[idx],...v};save()};document.getElementById('new').onclick=()=>edit(-1);document.getElementById('remove').onclick=()=>{if(idx>=0&&confirm('삭제하시겠습니까?')){data.splice(idx,1);save();edit(-1)}};refreshVenues().then(a=>{data=a;list();edit(0)});</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>게시글 관리 | 강남 하이퍼블릭 가이드</title>
+  <link rel="stylesheet" href="/style.css?v=9">
+  <style>
+    .workspace { max-width: 1080px; }
+    .workspace h1 { margin: 0; }
+    .workspace [hidden] { display: none; }
+    .workspace button:disabled { cursor: wait; opacity: .55; }
+    .bar, .filters, .editor-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .bar { justify-content: space-between; }
+    .access { background: #eee7d8; border-radius: 12px; margin: 22px 0 12px; padding: 12px 18px; }
+    .access label, .filters label { flex: 1; min-width: 200px; }
+    .filters label { margin: 0; }
+    .filters select { padding: 10px; border: 1px solid #b9b4a9; border-radius: 5px; font: inherit; }
+    #post-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+    .post-row { width: 100%; display: flex; justify-content: space-between; align-items: start; gap: 12px; text-align: left; margin: 0; padding: 14px 16px; font-size: 16px; }
+    .post-row span:first-child { overflow-wrap: anywhere; }
+    .post-row .tag { white-space: nowrap; }
+    #post-editor input, #post-editor textarea { width: 100%; }
+    #post-editor textarea { display: block; resize: vertical; }
+    #post-status { min-height: 1.65em; }
+  </style>
+  <script src="/admin-posts.js?v=2" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a><nav aria-label="관리 메뉴"><a href="/admin2">업소 정보 관리</a><a href="/posts">공개 글 목록</a></nav></header>
+  <main class="workspace">
+    <section id="posts">
+      <div class="bar"><h1>게시글 관리</h1><button type="button" id="new-post">새 글 작성</button></div>
+      <form class="access bar" id="post-access">
+        <label>관리자 비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" id="load-posts">게시글 불러오기</button>
+      </form>
+      <p id="post-status" role="status"></p>
+      <div id="post-browser">
+        <div class="filters">
+          <label>제목 검색<input type="search" id="post-search"></label>
+          <label>공개 상태
+            <select id="post-filter"><option value="all">전체</option><option value="public">공개</option><option value="draft">초안</option></select>
+          </label>
+        </div>
+        <ul id="post-list"></ul>
+      </div>
+      <article id="post-panel" hidden>
+        <div class="bar">
+          <h2 id="editor-title">새 글</h2>
+          <button class="outline" type="button" id="back-to-posts">목록으로</button>
+        </div>
+        <form id="post-editor">
+          <label>제목<input name="title" required maxlength="120"></label>
+          <label>본문<textarea name="body" required maxlength="20000" rows="14"></textarea></label>
+          <button class="outline" type="button" id="insert-link">링크 삽입</button>
+          <div id="link-fields" hidden>
+            <label>표시 문구<input id="link-label"></label>
+            <label>연결 주소<input id="link-url" placeholder="/venues/running-rabbit/"></label>
+            <button type="button" id="apply-link">본문에 넣기</button>
+            <button class="outline" type="button" id="cancel-link">취소</button>
+          </div>
+          <div class="editor-actions">
+            <button class="outline" type="submit" value="draft">초안 저장</button>
+            <button type="submit" value="publish">공개 발행</button>
+            <a id="view-post" href="/posts" hidden>공개 글 보기 ↗</a>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

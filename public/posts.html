@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>게시글 | 강남 하이퍼블릭 가이드</title>
   <link rel="stylesheet" href="/style.css?v=9">
+  <style>#post-body a { color: #174c82; text-decoration: underline; }</style>
 </head>
 <body>
   <header>
@@ -27,6 +28,24 @@
     const id = new URL(location.href).searchParams.get('id');
     const status = document.getElementById('post-status');
     const dateLabel = value => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' }).format(new Date(value));
+    function renderPostBody(container, body) {
+      const links = /\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/g;
+      let start = 0;
+      for (const match of body.matchAll(links)) {
+        const [, label, url] = match;
+        if (!/^\/(?!\/)|^https?:\/\//i.test(url) || url.includes('\\')) continue;
+        let parsed;
+        try { parsed = new URL(url, location.origin); } catch { continue; }
+        if (!['https:', 'http:'].includes(parsed.protocol)) continue;
+        container.append(body.slice(start, match.index));
+        const link = document.createElement('a');
+        link.href = parsed.href;
+        link.textContent = label;
+        container.append(link);
+        start = match.index + match[0].length;
+      }
+      container.append(body.slice(start));
+    }
     async function showPosts() {
       const url = new URL('/api/posts', location.origin);
       if (id !== null) {
@@ -43,7 +62,7 @@
       if (id !== null) {
         document.title = data.title + ' | 강남 하이퍼블릭 가이드';
         document.getElementById('post-title').textContent = data.title;
-        document.getElementById('post-body').textContent = data.body;
+        renderPostBody(document.getElementById('post-body'), data.body);
         const date = document.getElementById('post-date');
         date.dateTime = data.published_at;
         date.textContent = dateLabel(data.published_at);
