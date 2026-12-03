@@ -1,6 +1,6 @@
 const guideCms = (() => {
   const repository = 'a01092951049-cpu/gangnam-hyperpublic-guide';
-  const validSlug = slug => typeof slug === 'string' && slug.length <= 220 && /^[\p{L}\p{N}][\p{L}\p{N}._-]*$/u.test(slug);
+  const validSlug = slug => typeof slug === 'string' && slug.length <= 220 && /^[\p{L}\p{N}][\p{L}\p{N}\p{M}·._-]*$/u.test(slug);
 
   async function listPosts() {
     const response = await fetch('https://api.github.com/repos/' + repository + '/contents/public/cms-posts?ref=main', { credentials: 'omit' });
