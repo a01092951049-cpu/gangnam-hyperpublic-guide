@@ -1,1 +1,216 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>강남 달리는토끼 가격 및 영업진 | 강남 하이퍼블릭 가이드</title><link rel="stylesheet" href="../../style.css?v=9"></head><body><header><a class="brand" href="../../index.html">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a></header><main><section><h1>달리는토끼</h1><div class="venue-address"><b>⌖ 업소 주소</b><div id="address">주소 확인 중</div><small id="addressDetail"></small></div><div class="venue-intro"><b>업소 소개</b><p id="desc">가격 및 영업진 정보 확인 중입니다.</p></div><h2>가격 및 이용 조건</h2><article id="price" class="detail-prices"></article><h2>영업진 정보</h2><article id="staff"></article><p id="site"></p><a class="outline" href="../../index.html#venues">전체 업소 보기</a></section></main><script src="../../data.js?v=5"></script><script>refreshVenues().then(()=>{const v=loadVenues().find(x=>x.slug==="running-rabbit")||initialVenues.find(x=>x.slug==="running-rabbit"); document.getElementById('address').textContent=v.address||'주소 확인 중';document.getElementById('addressDetail').textContent=v.addressDetail||'';document.getElementById('desc').textContent=v.description; for(const [k,l] of Object.entries({first:'1부 주대',second:'2부 주대',tc:'TC',room:'룸티',hours:'영업시간',date:'확인일'})){const p=document.createElement('p');const label=document.createElement('small');label.textContent=l;const value=document.createElement('strong');const raw=v[k];value.textContent=raw&&['first','second','tc','room'].includes(k)&&/^\d[\d,]*$/.test(raw)?Number(raw.replace(/,/g,'')).toLocaleString('ko-KR')+'원':raw||'미확인';p.append(label,value);document.getElementById('price').append(p)} const staff=document.getElementById('staff');const name=document.createElement('h3');name.textContent=v.staff||'등록 대기';staff.append(name);const contact=String(v.contact||'').trim();const number=contact.replace(/[\s().-]/g,'');if(/^\+?\d{8,15}$/.test(number)){const a=document.createElement('a');a.href='tel:'+number;a.className='phone-number';a.textContent=contact;staff.append(a);const b=document.createElement('a');b.href=a.href;b.className='primary call-button';b.textContent='☎ 전화 연결';staff.append(b)}else if(contact){const p=document.createElement('p');p.textContent=contact;staff.append(p)}try{const u=new URL(v.website);if(['https:','http:'].includes(u.protocol)){const a=document.createElement('a');a.href=u.href;a.textContent='공식 홈페이지 ↗';a.className='outline';document.getElementById('site').append(a)}}catch{}});</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="강남 달리는토끼(달토·런닝래빗) 방문 안내. 삼정관광호텔 지하 1·2층 위치, 입구 찾는 법, 이용 요금과 전화 문의를 확인하세요.">
+  <link rel="canonical" href="https://gangnam-hyperpublic-guide.pages.dev/venues/running-rabbit/">
+  <title>강남 달리는토끼 | 위치·이용 요금·방문 안내</title>
+  <style>
+    :root { color-scheme: light; --ink:#141414; --paper:#fff; --gray:#535353; --line:#d7d7d7; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,Arial,"Malgun Gothic",sans-serif; line-height:1.65; }
+    a { color:inherit; text-underline-offset:.2em; }
+    a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    img { max-width:100%; display:block; }
+    h1,h2,h3,p,figure,dl,dd { margin:0; }
+    h1,h2,h3 { line-height:1.14; overflow-wrap:anywhere; word-break:keep-all; }
+    .wrap { width:min(1160px,100% - 64px); margin-inline:auto; }
+    .skip { position:absolute; left:1rem; top:1rem; transform:translateY(-180%); z-index:9; background:white; padding:10px; }
+    .skip:focus { transform:none; }
+    .mast { background:var(--ink); color:white; }
+    .mast .wrap { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { text-decoration:none; font-size:1.05rem; font-weight:900; letter-spacing:.12em; }
+    nav { display:flex; gap:clamp(14px,3vw,38px); font-size:.94rem; font-weight:700; }
+    nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+    nav a:hover, .brand:hover { text-decoration:underline; }
+    .hero { background:var(--ink); color:white; padding:22px 0 58px; }
+    .hero .wrap { display:grid; grid-template-columns:.88fr 1.12fr; gap:clamp(30px,5vw,82px); align-items:center; }
+    .hero h1 { font-size:clamp(3.2rem,7vw,6.6rem); letter-spacing:-.105em; font-weight:900; margin:14px 0 22px; }
+    .eyebrow { font-size:.88rem; font-weight:800; letter-spacing:.17em; }
+    .hero p:not(.eyebrow) { font-size:clamp(1rem,1.8vw,1.2rem); color:#dedede; }
+    .hero img { width:100%; aspect-ratio:1.42; object-fit:cover; filter:grayscale(1); }
+    figcaption { font-size:.82rem; margin-top:.5rem; color:#c2c2c2; }
+    .actions { display:flex; gap:.65rem; flex-wrap:wrap; margin-top:1.6rem; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:.65rem 1.15rem; border:1px solid var(--ink); background:var(--ink); color:white; text-decoration:none; font-weight:750; }
+    .button:hover { text-decoration:underline; }
+    .button.secondary { background:transparent; color:inherit; border-color:currentColor; }
+    .hero .button:not(.secondary) { background:white; border-color:white; color:var(--ink); }
+    .section { padding:clamp(44px,7.5vw,90px) 0; scroll-margin-top:16px; }
+    .section h2 { font-size:clamp(2rem,5vw,3.8rem); letter-spacing:-.08em; margin-bottom:1.1rem; }
+    .section h3 { font-size:1.25rem; }
+    .section p { color:var(--gray); max-width:48rem; }
+    .location { display:grid; grid-template-columns:1fr .9fr; gap:clamp(20px,7vw,96px); align-items:start; }
+    .location .facts { border-block:2px solid var(--ink); }
+    .facts div { display:grid; grid-template-columns:64px minmax(0,1fr); gap:1rem; padding:15px 0; }
+    .facts div + div { border-top:1px solid var(--line); }
+    dt { font-weight:800; } dd { overflow-wrap:anywhere; }
+    .prices { background:#f1f1f1; }
+    .rates { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:1.5rem 0; border:1px solid var(--line); background:white; }
+    .rates div { padding:clamp(10px,2vw,25px); }
+    .rates div + div { border-left:1px solid var(--line); }
+    .rates dt { font-size:.9rem; color:var(--gray); }
+    .rates dd { font-size:clamp(1.05rem,2.1vw,1.55rem); font-weight:800; margin-top:.25rem; }
+    .section .verified { font-size:.9rem; margin-top:.6rem; }
+    .reservation { border-bottom:1px solid var(--line); }
+    .contact { margin-top:1.5rem; padding:1.3rem; border:1px solid var(--line); max-width:40rem; }
+    .contact .actions { margin-top:1rem; }
+    footer { padding:24px 0; font-size:.92rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+    @media(max-width:720px) {
+      .wrap { width:calc(100% - 32px); }
+      .mast .wrap { min-height:66px; gap:.5rem; }
+      .brand { font-size:.84rem; letter-spacing:.04em; }
+      nav { gap:12px; font-size:.86rem; }
+      .hero { padding:18px 0 28px; }
+      .hero .wrap,.location { grid-template-columns:1fr; gap:24px; }
+      .hero h1 { margin:10px 0 14px; }
+      .hero img { aspect-ratio:1.68; }
+      .section { scroll-margin-top:8px; }
+      .rates { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .rates div:nth-child(3) { border-left:0; }
+      .rates div:nth-child(n+3) { border-top:1px solid var(--line); }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">본문 바로가기</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#top">RUNNING RABBIT</a>
+      <nav aria-label="주 메뉴">
+        <a href="#location">오시는 길</a>
+        <a href="#prices">요금</a>
+        <a href="#reservation">문의</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">RUNNING RABBIT · 강남 역삼</p>
+          <h1 id="name">달리는토끼</h1>
+          <p>서울 강남구 봉은사로 150<br>삼정관광호텔 지하 1·2층</p>
+          <div class="actions">
+            <a class="button" href="#reservation" data-call>전화 문의</a>
+            <a class="button secondary" data-map href="https://map.naver.com/p/search/%EB%B4%89%EC%9D%80%EC%82%AC%EB%A1%9C%20150">네이버지도</a>
+          </div>
+        </div>
+        <figure>
+          <img src="/venue-entrance-running-rabbit.jpg" alt="" width="900" height="600" fetchpriority="high">
+          <figcaption>입구 콘셉트 이미지</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="location" class="section" aria-labelledby="location-heading">
+      <div class="wrap location">
+        <div>
+          <h2 id="location-heading">오시는 길</h2>
+          <p>택시나 지도 앱에는 봉은사로 150을 입력하세요. 삼정관광호텔에 도착하면 지상의 Running Rabbit 간판을 확인하세요.</p>
+          <div class="actions">
+            <a class="button" data-map href="https://map.naver.com/p/search/%EB%B4%89%EC%9D%80%EC%82%AC%EB%A1%9C%20150">지도 열기</a>
+            <a class="button secondary" href="/posts?article=2026-12-07-dalto-samjeong-hotel">입구 찾는 법</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>주소</dt><dd id="address">서울특별시 강남구 봉은사로 150 삼정관광호텔</dd></div>
+          <div><dt>층수</dt><dd id="floor">지하 1·2층</dd></div>
+          <div><dt>영업시간</dt><dd id="hours">가이드에서 확인 중</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="prices" class="section prices" aria-labelledby="prices-heading">
+      <div class="wrap">
+        <h2 id="prices-heading">이용 요금</h2>
+        <p>강남 하이퍼블릭 가이드에 공개된 항목별 요금입니다. 예약 시 방문 인원과 이용 시간을 알려주고 예상 총액을 확인하세요.</p>
+        <dl class="rates">
+          <div><dt>1부 주대</dt><dd data-rate="first">문의</dd></div>
+          <div><dt>2부 주대</dt><dd data-rate="second">문의</dd></div>
+          <div><dt>TC</dt><dd data-rate="tc">문의</dd></div>
+          <div><dt>룸티</dt><dd data-rate="room">문의</dd></div>
+        </dl>
+        <p class="verified" id="checked" hidden></p>
+        <div class="actions"><a href="/#prices">업소별 가격 비교</a></div>
+      </div>
+    </section>
+    <section id="reservation" class="section reservation" aria-labelledby="reservation-heading">
+      <div class="wrap">
+        <h2 id="reservation-heading">방문 문의</h2>
+        <p>방문 날짜와 도착 예정 시각, 인원, 희망 이용 시간을 알려주시면 안내받기 쉽습니다.</p>
+        <div class="contact">
+          <h3 id="staff">가이드 문의</h3>
+          <p id="contact" hidden></p>
+          <div class="actions">
+            <a class="button" id="contact-action" href="/#staff" data-call>공개 연락처 보기</a>
+            <a class="button secondary" href="/posts?article=2026-12-07-reservation-checklist">예약 체크리스트</a>
+          </div>
+          <p class="verified" id="website" hidden><a></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>강남 하이퍼블릭 가이드 · 업소별 방문 안내</span>
+      <a href="/#venues">전체 업소 보기</a>
+    </div>
+  </footer>
+  <script src="/data.js?v=5"></script>
+  <script>
+    refreshVenues().then(venues => {
+      const venue = venues.find(entry => entry.slug === 'running-rabbit');
+      if (!venue) return;
+
+      const setText = (id, value) => {
+        if (typeof value === 'string' && value.trim()) document.getElementById(id).textContent = value.trim();
+      };
+      setText('address', venue.address);
+      setText('floor', venue.addressDetail);
+      setText('hours', venue.hours);
+      setText('staff', venue.staff);
+      if (venue.address?.trim()) {
+        const map = 'https://map.naver.com/p/search/' + encodeURIComponent(venue.address.trim());
+        for (const link of document.querySelectorAll('[data-map]')) link.href = map;
+      }
+
+      const format = new Intl.NumberFormat('ko-KR');
+      for (const amount of document.querySelectorAll('[data-rate]')) {
+        const value = String(venue[amount.dataset.rate] ?? '').trim();
+        if (value) {
+          amount.textContent = /^\d+(?:,\d{3})*$/.test(value)
+            ? format.format(Number(value.replaceAll(',', ''))) + '원'
+            : value;
+        }
+      }
+      if (venue.date?.trim()) {
+        setText('checked', '정보 확인일 ' + venue.date.trim());
+        document.getElementById('checked').hidden = false;
+      }
+
+      const contact = String(venue.contact ?? '').trim();
+      const phone = contact.replace(/[\s().-]/g, '');
+      if (contact) {
+        setText('contact', contact);
+        document.getElementById('contact').hidden = false;
+      }
+      if (/^\+?\d{8,15}$/.test(phone)) {
+        for (const link of document.querySelectorAll('[data-call]')) link.href = 'tel:' + phone;
+        setText('contact-action', '전화 문의');
+      }
+      try {
+        const url = new URL(venue.website);
+        if (url.protocol === 'https:' || url.protocol === 'http:') {
+          const link = document.querySelector('#website a');
+          link.href = url.href;
+          link.textContent = '등록된 매장 홈페이지';
+          link.parentElement.hidden = false;
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
