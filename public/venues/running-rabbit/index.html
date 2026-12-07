@@ -54,6 +54,10 @@
     .rates dt { font-size:.9rem; color:var(--gray); }
     .rates dd { font-size:clamp(1.05rem,2.1vw,1.55rem); font-weight:800; margin-top:.25rem; }
     .section .verified { font-size:.9rem; margin-top:.6rem; }
+    .visit-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    .visit-steps article { padding-top:1rem; border-top:2px solid var(--ink); }
+    .visit-steps p { margin-top:.65rem; }
+    .visit-steps a { font-weight:700; }
     .reservation { border-bottom:1px solid var(--line); }
     .contact { margin-top:1.5rem; padding:1.3rem; border:1px solid var(--line); max-width:40rem; }
     .contact .actions { margin-top:1rem; }
@@ -72,6 +76,7 @@
       .rates { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .rates div:nth-child(3) { border-left:0; }
       .rates div:nth-child(n+3) { border-top:1px solid var(--line); }
+      .visit-steps { grid-template-columns:1fr; gap:18px; }
     }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
@@ -135,6 +140,25 @@
         </dl>
         <p class="verified" id="checked" hidden></p>
         <div class="actions"><a href="/#prices">업소별 가격 비교</a></div>
+      </div>
+    </section>
+    <section id="first-visit" class="section" aria-labelledby="first-visit-heading">
+      <div class="wrap">
+        <h2 id="first-visit-heading">달토 첫 방문 가이드</h2>
+        <div class="visit-steps">
+          <article>
+            <h3>예약 전에 알려줄 것</h3>
+            <p>방문 날짜, 도착 예정 시각, 인원, 머무를 시간을 <a href="#reservation">문의할 때</a> 함께 알려주세요. 일행이 나중에 합류한다면 예상 합류 시간도 전달하세요.</p>
+          </article>
+          <article>
+            <h3>내 예약에 적용되는 요금</h3>
+            <p>도착 시각 기준으로 1부와 2부 중 어느 요금이 적용되는지 물어보세요. 주대·TC·룸티가 포함된 예상 총액과 연장 시 추가 비용까지 확인하면 됩니다.</p>
+          </article>
+          <article>
+            <h3>삼정호텔 도착 후 입구 찾기</h3>
+            <p>봉은사로 150에 도착하면 ‘Running Rabbit’ 간판을 확인하세요. 늦게 오는 일행에게는 호텔 주소와 만나기로 한 입구 또는 층을 함께 보내세요. <a href="/posts?article=2026-12-07-dalto-samjeong-hotel">입구와 합류 동선 자세히 보기</a></p>
+          </article>
+        </div>
       </div>
     </section>
     <section id="reservation" class="section reservation" aria-labelledby="reservation-heading">
