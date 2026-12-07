@@ -61,6 +61,12 @@
           return;
         }
         document.title = entry.title + ' | 강남 하이퍼블릭 가이드';
+        if (typeof entry.description === 'string' && entry.description.trim()) {
+          const description = document.createElement('meta');
+          description.name = 'description';
+          description.content = entry.description.trim();
+          document.head.append(description);
+        }
         document.getElementById('post-title').textContent = entry.title;
         const body = document.getElementById('post-body');
         body.style.whiteSpace = 'normal';
