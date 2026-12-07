@@ -151,5 +151,59 @@
   @media (max-width: 600px) {
     .mobile-price-hint { display: block; font-size: .85rem; margin: 8px 0; }
   }
+  @media (max-width: 720px) {
+    .home main { padding-inline: 14px; }
+    .home #venues .sectionhead { gap: 10px; }
+    .home #search { width: 100%; }
+    .home #cards, .home #people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .home #cards > p { grid-column: 1 / -1; }
+    .home #cards article, .home #people article {
+      min-width: 0;
+      padding: 11px;
+      border-radius: 11px;
+      overflow-wrap: anywhere;
+    }
+    .home #cards .venue-card { gap: 7px; font-size: .75rem; line-height: 1.45; }
+    .home #cards .venue-card:has(> .venue-entrance) { padding-top: 74px; }
+    .home #cards .venue-entrance { height: 104px; }
+    .home #cards .venue-entrance span { font-size: .68rem; }
+    .home #cards h3, .home #people h3 { font-size: clamp(1rem, 4.25vw, 1.25rem); }
+    .home #cards .tag { font-size: .68rem; padding: 2px 6px; }
+    .home #cards .venue-address, .home #cards .venue-intro { margin-top: 0; padding-top: 6px; }
+    .home #cards .venue-address b, .home #cards .venue-intro b {
+      margin-bottom: 3px;
+      font-size: .7rem;
+      letter-spacing: 0;
+    }
+    .home #cards .venue-actions { display: grid; gap: 5px; margin: 0; }
+    .home #cards .venue-actions a, .home #cards .outline {
+      min-height: 44px;
+      padding: 5px 4px;
+      font-size: .75rem;
+      text-align: center;
+    }
+    .home #cards .outline { display: grid; place-items: center; }
+    .home #cards .price-grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 6px;
+      gap: 4px;
+    }
+    .home #cards .price-grid > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+    }
+    .home #cards .price-grid small { font-size: .68rem; }
+    .home #cards .price-grid strong { font-size: clamp(.69rem, 3.1vw, .85rem); }
+    .home #staff { padding: 22px 10px; }
+    .home #people h3 { margin: 3px 0 5px; }
+    .home #people p { margin: 0; font-size: .8rem; }
+  }
 </style>
 </head><body class="home"><header><a class="brand" href="index.html">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a><nav class="home-nav" aria-label="주 메뉴"><a href="#venues">업소 정보</a><a href="#prices">가격 비교</a><a href="#staff">영업진 정보</a><a href="#guide">이용 가이드</a><a href="/posts">게시글</a></nav></header><main><section class="hero hero-lounge"><div class="eyebrow">GANGNAM NIGHTLIFE DIRECTORY</div><h1>강남 하이퍼블릭<br><em>업소별 가격 및 영업진 안내</em></h1><p>업소별 주대와 이용 조건, 영업진 정보를 한곳에서.<br>확인 가능한 정보를 바탕으로 비교하세요.</p><a class="primary" href="#venues">업소 정보 확인 <span>↗</span></a><a class="outline" href="#prices">가격 비교하기</a><div class="hero-note">VENUE INFORMATION DIRECTORY · 정보 확인 후 이용 권장</div></section><section class="metrics"><div><small>등록 업소</small><strong id="count">06</strong></div><div><small>비교 항목</small><strong>04</strong></div><div><small>정보 기준</small><strong id="elite-date" class="sm">미확인</strong></div></section><section id="venues"><div class="sectionhead"><div><div class="eyebrow">01 / DIRECTORY</div><h2>업소별 정보</h2><p>업소명과 이용 조건을 확인하세요.</p></div><input id="search" placeholder="업소명 검색" aria-label="업소명 검색"></div><div id="cards" class="cards"><article><h3>엘리트</h3><a href="venues/elite/index.html">엘리트 상세 정보</a></article><article><h3>달리는토끼</h3><a href="venues/running-rabbit/index.html">달리는토끼 상세 정보</a></article><article><h3>유앤미</h3><a href="venues/you-and-me/index.html">유앤미 상세 정보</a></article><article><h3>아우라</h3><a href="venues/aura/index.html">아우라 상세 정보</a></article><article><h3>시그넷</h3><a href="venues/signet/index.html">시그넷 상세 정보</a></article><article><h3>도파민</h3><a href="venues/dopamine/index.html">도파민 상세 정보</a></article></div></section><section id="prices"><div class="eyebrow">02 / PRICE INDEX</div><h2>업소별 가격 비교</h2><p>단위: 원 · 미확인 가격은 별도로 표시합니다.</p><p class="mobile-price-hint">표를 좌우로 밀어 전체 항목을 확인하세요.</p><div class="tablewrap" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 업소별 가격 비교표"><table><thead><tr><th>업소명</th><th>1부 주대</th><th>2부 주대</th><th>TC</th><th>룸티</th><th>확인 상태</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">가격은 인원, 시간, 행사 및 이용 조건에 따라 달라질 수 있습니다. 예약 전 실제 총액을 확인하세요.</p></section><section id="staff"><div class="eyebrow">03 / CONTACT DIRECTORY</div><h2>업소별 영업진 정보</h2><p>공개 및 게시 동의를 받은 업무용 정보만 등록합니다.</p><div id="people" class="cards"></div></section><section id="guide"><div class="eyebrow">04 / VISITOR GUIDE</div><h2>방문 전 확인할 사항</h2><div class="cards"><article><b>01 / 가격 구성</b><h3>주대와 추가 비용</h3><p>주대, 시간당 TC, 룸티의 적용 단위와 추가 비용을 확인하세요.</p></article><article><b>02 / 운영 시간</b><h3>1부와 2부의 차이</h3><p>입장 시간과 연장 조건, 시간대별 가격을 확인하세요.</p></article><article><b>03 / 예약</b><h3>담당자 확인</h3><p>공식 업무 연락처인지 확인하고 예약 조건을 안내받으세요.</p></article></div></section></main><footer><b>HYPERPUBLIC GUIDE</b><p>성인 대상 업소 정보 디렉터리 · 운영자 및 제휴 관계 공개 필요</p><p>현재 제작용 초기 버전이며 가격 및 영업진 정보는 검증 전입니다.</p></footer><script src="data.js?v=5"></script><script src="app.js?v=9"></script></body></html>
