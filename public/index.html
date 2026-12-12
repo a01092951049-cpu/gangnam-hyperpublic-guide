@@ -247,15 +247,36 @@
     .home .quick-guides ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .home .quick-guides a { min-height: 44px; }
   }
+  .home .quick-guides article a, .home .guide-library a {
+    display: inline-block;
+    padding: 8px 0;
+    color: #174c82;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .home .guide-library ul { padding-inline-start: 1.2rem; }
 </style>
 </head><body class="home"><header><a class="brand" href="index.html">HYPERPUBLIC <span>GUIDE</span><small>강남 하이퍼블릭 종합 정보 가이드</small></a><nav class="home-nav" aria-label="주 메뉴"><a href="#venues">업소 정보</a><a href="#prices">가격 비교</a><a href="#staff">영업진 정보</a><a href="#guide">이용 가이드</a><a href="/posts">게시글</a></nav></header><main><section class="hero hero-lounge"><div class="eyebrow">GANGNAM NIGHTLIFE DIRECTORY</div><h1>강남 하이퍼블릭<br><em>업소별 가격·위치 비교</em></h1><p>강남 하이퍼블릭 업소의 1부·2부 주대, TC, 룸티와 위치를 한곳에서 비교하세요.<br>방문 전 영업시간과 문의처도 확인할 수 있습니다.</p><a class="primary" href="#venues">업소 정보 확인 <span>↗</span></a><a class="outline" href="#prices">가격 비교하기</a><div class="hero-note">VENUE INFORMATION DIRECTORY · 정보 확인 후 이용 권장</div></section><section class="metrics"><div><small>등록 업소</small><strong id="count">06</strong></div><div><small>비교 항목</small><strong>04</strong></div><div><small>정보 기준</small><strong id="elite-date" class="sm">미확인</strong></div></section>
 <section class="quick-guides" aria-labelledby="quick-guides-title">
-  <h2 id="quick-guides-title">첫 방문 가이드</h2>
-  <ul>
-    <li><a href="/posts?article=2026-12-03-%EA%B0%95%EB%82%A8-%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B8%94%EB%A6%AD-%EA%B0%80%EA%B2%A9%ED%91%9C-%EC%9D%BD%EB%8A%94-%EB%B2%95-%EC%A3%BC%EB%8C%80%C2%B7tc%C2%B7%EB%A3%B8%ED%8B%B0%EC%99%80-2%EC%9D%B8-%EB%B9%84%EC%9A%A9-%EC%98%88%EC%8B%9C">가격표 읽는 법</a></li>
-    <li><a href="/posts?article=2026-12-07-reservation-checklist">예약 전 확인할 것</a></li>
-    <li><a href="#venues">업소별 찾아가는 길</a></li>
-  </ul>
+  <h2 id="quick-guides-title">강남 하이퍼블릭 첫 방문 가이드</h2>
+  <p>방문 인원과 도착 예정 시간을 먼저 정하세요. 같은 업소라도 이용 시간대와 추가 주문에 따라 실제 결제 금액이 달라질 수 있습니다.</p>
+  <div class="cards">
+    <article>
+      <h3>업소와 위치 비교하기</h3>
+      <p>업소 카드에서 주소, 층수, 영업시간과 정보 확인일을 살펴보세요. 일행이 따로 도착한다면 지도 링크와 건물 입구를 미리 공유하세요.</p>
+      <a href="#venues">업소별 위치 보기 →</a>
+    </article>
+    <article>
+      <h3>인원과 시간으로 예상 비용 확인하기</h3>
+      <p>주대·TC·룸티의 적용 단위를 확인하고, 방문 인원과 예상 이용 시간을 알려 업소에 총액을 문의하세요.</p>
+      <a href="#prices">업소별 가격표 보기 →</a>
+    </article>
+    <article>
+      <h3>예약 조건 확인하기</h3>
+      <p>늦게 합류하는 일행이 있는지 전달하고, 예약금·취소 조건, 룸 이용 시간과 연장 비용을 입장 전에 확인하세요.</p>
+      <a href="#guide">예약 준비 체크리스트 보기 →</a>
+    </article>
+  </div>
 </section>
 <section id="venues"><div class="sectionhead"><div><div class="eyebrow">01 / DIRECTORY</div><h2>업소별 정보</h2><p>업소명과 이용 조건을 확인하세요.</p></div><input id="search" placeholder="업소명 검색" aria-label="업소명 검색"></div><div id="cards" class="cards"><article><h3>엘리트</h3><a href="venues/elite/index.html">엘리트 상세 정보</a></article><article><h3>달리는토끼</h3><a href="venues/running-rabbit/index.html">달리는토끼 상세 정보</a> <a href="https://gangnam-dalto-running-rabbit.arisendell3.chatgpt.site/">달리는토끼 공식 홈페이지</a></article><article><h3>유앤미</h3><a href="venues/you-and-me/index.html">유앤미 상세 정보</a> <a href="https://gangnam-you-and-me.arisendell3.chatgpt.site/">유앤미 공식 홈페이지</a></article><article><h3>아우라</h3><a href="venues/aura/index.html">아우라 상세 정보</a> <a href="https://gangnam-aura-guide.arisendell3.chatgpt.site/">아우라 공식 홈페이지</a></article><article><h3>시그넷</h3><a href="venues/signet/index.html">시그넷 상세 정보</a> <a href="https://gangnam-signet-guide.arisendell3.chatgpt.site/">시그넷 홈페이지</a></article><article><h3>도파민</h3><a href="venues/dopamine/index.html">도파민 상세 정보</a> <a href="https://gangnam-dopamine-guide.arisendell3.chatgpt.site/">도파민 홈페이지</a></article></div></section><section id="prices"><div class="eyebrow">02 / PRICE INDEX</div><h2>업소별 가격 비교</h2><p>단위: 원 · 미확인 가격은 별도로 표시합니다.</p><p class="mobile-price-hint">표를 좌우로 밀어 전체 항목을 확인하세요.</p><div class="tablewrap" tabindex="0" role="region" aria-label="가로로 스크롤할 수 있는 업소별 가격 비교표"><table><thead><tr><th>업소명</th><th>1부 주대</th><th>2부 주대</th><th>TC</th><th>룸티</th><th>확인 상태</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">가격은 인원, 시간, 행사 및 이용 조건에 따라 달라질 수 있습니다. 예약 전 실제 총액을 확인하세요.</p>
 <div class="price-faq" aria-labelledby="price-faq-title">
@@ -273,4 +294,36 @@
     <p>기본 이용 시간이 끝나기 전에 연장 단위, TC가 붙는 인원, 룸티가 다시 붙는지 확인하세요. <a href="/posts?article=2026-12-07-bill-and-extras">추가 주문·연장 비용 안내</a></p>
   </details>
 </div>
-</section><section id="staff"><div class="eyebrow">03 / CONTACT DIRECTORY</div><h2>업소별 영업진 정보</h2><p>공개 및 게시 동의를 받은 업무용 정보만 등록합니다.</p><div id="people" class="cards"></div></section><section id="guide"><div class="eyebrow">04 / VISITOR GUIDE</div><h2>방문 전 확인할 사항</h2><div class="cards"><article><b>01 / 가격 구성</b><h3>주대와 추가 비용</h3><p>주대, 시간당 TC, 룸티의 적용 단위와 추가 비용을 확인하세요.</p></article><article><b>02 / 운영 시간</b><h3>1부와 2부의 차이</h3><p>입장 시간과 연장 조건, 시간대별 가격을 확인하세요.</p></article><article><b>03 / 예약</b><h3>담당자 확인</h3><p>공식 업무 연락처인지 확인하고 예약 조건을 안내받으세요.</p></article></div></section></main><footer><b>HYPERPUBLIC GUIDE</b><p>강남 지역 업소의 위치, 이용 요금과 문의 정보를 한곳에 모았습니다. 최신 안내가 필요한 경우 각 업소 카드의 정보 확인일을 먼저 살펴보세요.</p><p>가격은 비교를 위한 참고 정보입니다. 방문 전 인원과 이용 시간을 알려주고 적용 요금과 예상 총액을 확인해 주세요.</p></footer><script src="data.js?v=5"></script><script src="app.js?v=15"></script></body></html>
+</section><section id="staff"><div class="eyebrow">03 / CONTACT DIRECTORY</div><h2>업소별 영업진 정보</h2><p>공개 및 게시 동의를 받은 업무용 정보만 등록합니다.</p><div id="people" class="cards"></div></section><section id="guide" class="guide-library" aria-labelledby="guide-library-title">
+  <h2 id="guide-library-title">방문 전 상황별 가이드</h2>
+  <div class="cards">
+    <article>
+      <h3>가격표와 결제</h3>
+      <p>가격표를 읽을 때는 주대가 어떤 구성 기준인지, TC와 룸티가 인원·시간·룸 중 어느 기준으로 붙는지 확인하세요. 1부와 2부가 바뀌는 시간대라면 예약 시간과 실제 도착 시간 중 어느 쪽을 기준으로 계산하는지도 물어보세요.</p>
+      <ul>
+        <li><a href="/posts?article=2026-12-03-강남-하이퍼블릭-가격표-읽는-법-주대·tc·룸티와-2인-비용-예시">가격표 읽는 법과 2인 비용 예시</a></li>
+        <li><a href="/posts?article=2026-12-03-강남-하이퍼블릭-1부와-2부-예약-시간에-따라-확인할-것">1부·2부 적용 기준</a></li>
+        <li><a href="/posts?article=2026-12-07-bill-and-extras">추가 주문·연장 비용 확인</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>예약과 단체 방문</h3>
+      <p>예약할 때는 날짜, 도착 시간대, 최종 인원, 예상 이용 시간을 전달하세요. 일행이 따로 도착하면 먼저 오는 인원과 합류 시각을 구분해 알려주세요. 예약금이 있다면 인원 변경이나 취소 시 환불 기준도 확인하세요.</p>
+      <ul>
+        <li><a href="/posts?article=2026-12-07-reservation-checklist">예약 전에 확인할 항목</a></li>
+        <li><a href="/posts?article=2026-12-07-group-reservation">단체 예약과 중간 합류 안내</a></li>
+        <li><a href="/posts?article=2026-12-07-deposit-cancellation">예약금·변경·취소 조건</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>지도와 입구 찾기</h3>
+      <p>지도 핀과 도로명 주소를 함께 확인하세요. 호텔 지하에 있는 업소는 같은 건물이라도 입구와 층수가 다를 수 있으니 일행에게 매장명과 입구 안내까지 보내주세요.</p>
+      <ul>
+        <li><a href="/posts?article=2026-12-07-seolleung-elite-dopamine">선릉 엘리트·도파민 찾아가는 길</a></li>
+        <li><a href="/posts?article=2026-12-07-dalto-samjeong-hotel">삼정관광호텔 달리는토끼 찾아가는 길</a></li>
+        <li><a href="/posts?article=2026-12-07-you-and-me-tirol-hotel">티롤호텔 유앤미 찾아가는 길</a></li>
+      </ul>
+    </article>
+  </div>
+  <p><a href="/posts?article=2026-12-07-compare-venues">업소 비교 기준 살펴보기 →</a> · <a href="/posts">전체 가이드 글 보기 →</a></p>
+</section></main><footer><b>HYPERPUBLIC GUIDE</b><p>강남 지역 업소의 위치, 이용 요금과 문의 정보를 한곳에 모았습니다. 최신 안내가 필요한 경우 각 업소 카드의 정보 확인일을 먼저 살펴보세요.</p><p>가격은 비교를 위한 참고 정보입니다. 방문 전 인원과 이용 시간을 알려주고 적용 요금과 예상 총액을 확인해 주세요.</p></footer><script src="data.js?v=5"></script><script src="app.js?v=15"></script></body></html>
