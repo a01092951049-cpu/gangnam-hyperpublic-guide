@@ -208,26 +208,7 @@
   }
 
   .home .quick-guides h2 { margin-bottom: 16px; }
-  .home .quick-guides ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-  .home .quick-guides a {
-    display: flex;
-    align-items: center;
-    min-height: 52px;
-    height: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--home-line);
-    border-radius: 9px;
-    background: #fffefa;
-    font-weight: 700;
-  }
-  .home .quick-guides a:hover, .home .venue-directions:hover { text-decoration: underline; }
+  .home .venue-directions:hover { text-decoration: underline; }
   .home .price-faq { margin-top: 28px; }
   .home .price-faq h3 { margin-bottom: 10px; }
   .home .price-faq details { border-top: 1px solid var(--home-line); }
@@ -242,10 +223,6 @@
     align-self: flex-start;
     font-weight: 700;
     color: #174c82;
-  }
-  @media (max-width: 600px) {
-    .home .quick-guides ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .home .quick-guides a { min-height: 44px; }
   }
   .home .quick-guides article a, .home .guide-library a {
     display: inline-block;
