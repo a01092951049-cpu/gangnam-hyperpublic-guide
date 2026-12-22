@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>게시글 | 강남 하이퍼블릭 가이드</title>
   <link rel="stylesheet" href="/style.css?v=9">
-  <style>[hidden] { display: none !important; } #post-body img { max-width: 100%; height: auto; } #post-body a { color: #174c82; text-decoration: underline; }</style>
+  <style>[hidden] { display: none !important; } #post-body img { max-width: 100%; height: auto; } #post-body a { color: #174c82; text-decoration: underline; }#initial-posts:has(~ #post-detail:not([hidden])), #initial-posts:has(~ #cms-list article) { display:none; }</style>
 </head>
 <body>
   <header>
@@ -15,7 +15,20 @@
   <main>
     <section>
       <h1 id="post-title">게시글</h1>
-      <p id="post-status" role="status">불러오는 중…</p>
+      <p id="post-status" role="status"></p>
+      <div id="initial-posts" class="cards">
+        <article><h2><a href="/posts?article=2026-12-15-four-person-cost">강남 하이퍼블릭 4인 회식 비용｜6개 업소 공개 단가 비교</a></h2><time datetime="2026-12-15T03:00:00.000Z">2026. 12. 15.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-you-and-me-tirol-hotel">강남 유앤미 방문 안내 | 티롤호텔에서 찾아가는 법</a></h2><time datetime="2026-12-07T13:52:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-seolleung-elite-dopamine">강남 엘리트·도파민 방문 안내 | 선릉역에서 찾아가는 법</a></h2><time datetime="2026-12-07T13:50:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-reservation-checklist">강남 하이퍼블릭 예약 전 확인할 5가지</a></h2><time datetime="2026-12-07T13:00:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-group-reservation">강남 하이퍼블릭 단체 예약 | 인원 변경과 룸 조건 확인</a></h2><time datetime="2026-12-07T13:02:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-deposit-cancellation">강남 하이퍼블릭 예약금·취소 조건 | 결제 전 확인할 항목</a></h2><time datetime="2026-12-07T13:03:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-dalto-samjeong-hotel">강남 달리는토끼 방문 안내 | 삼정호텔 도착 후 입구 찾기</a></h2><time datetime="2026-12-07T13:51:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-compare-venues">강남 하이퍼블릭 업소 비교 | 위치·영업시간·확인일 보는 법</a></h2><time datetime="2026-12-07T13:01:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-07-bill-and-extras">강남 하이퍼블릭 추가 비용 | 주문·연장 전 결제 내역 확인</a></h2><time datetime="2026-12-07T13:04:00.000Z">2026. 12. 7.</time></article>
+        <article><h2><a href="/posts?article=2026-12-03-%EA%B0%95%EB%82%A8-%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B8%94%EB%A6%AD-%EA%B0%80%EA%B2%A9%ED%91%9C-%EC%9D%BD%EB%8A%94-%EB%B2%95-%EC%A3%BC%EB%8C%80%C2%B7tc%C2%B7%EB%A3%B8%ED%8B%B0%EC%99%80-2%EC%9D%B8-%EB%B9%84%EC%9A%A9-%EC%98%88%EC%8B%9C">강남 하이퍼블릭 가격표 읽는 법 | 주대·TC·룸티와 2인 비용 예시</a></h2><time datetime="2026-12-03T10:59:00.000Z">2026. 12. 3.</time></article>
+        <article><h2><a href="/posts?article=2026-12-03-%EA%B0%95%EB%82%A8-%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B8%94%EB%A6%AD-1%EB%B6%80%EC%99%80-2%EB%B6%80-%EC%98%88%EC%95%BD-%EC%8B%9C%EA%B0%84%EC%97%90-%EB%94%B0%EB%9D%BC-%ED%99%95%EC%9D%B8%ED%95%A0-%EA%B2%83">강남 하이퍼블릭 1부와 2부 | 예약 시간에 따라 확인할 것</a></h2><time datetime="2026-12-03T11:02:00.000Z">2026. 12. 3.</time></article>
+      </div>
       <div id="cms-list" class="cards"></div>
       <button id="more-posts" type="button" hidden>게시글 더 보기</button>
       <div id="posts" class="cards"></div>
@@ -32,7 +45,9 @@
     const params = new URL(location.href).searchParams;
     const id = params.get('id');
     const cmsSlug = params.get('article');
+    if (cmsSlug !== null || id !== null) document.getElementById('initial-posts').remove();
     const status = document.getElementById('post-status');
+    if (id !== null || cmsSlug !== null) status.textContent = '불러오는 중…';
     const dateLabel = value => new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' }).format(new Date(value));
     function renderPostBody(container, body) {
       const links = /\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/g;
