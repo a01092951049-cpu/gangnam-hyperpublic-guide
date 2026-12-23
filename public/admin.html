@@ -42,6 +42,26 @@
             { name: 'image', label: '대표 이미지', widget: 'image', required: false },
             { name: 'body', label: '본문', widget: 'markdown', hint: '가이드 안의 페이지는 /venues/elite/ 같은 주소로 연결할 수 있습니다.' }
           ]
+        }, {
+          name: 'boards',
+          label: '업소별 글·이용후기',
+          format: 'json',
+          editor: { preview: false },
+          files: Object.entries({"running-rabbit":"달토 (달리는토끼)","you-and-me":"유앤미","aura":"아우라","signet":"시그넷","dopamine":"도파민"}).map(([name,label]) => ({
+            name, label, file: 'public/board-' + name + '.json',
+            fields: [['posts','일반 글'],['reviews','이용후기']].map(([key,kind]) => ({
+              name: key, label: label + ' · ' + kind, label_singular: kind,
+              widget: 'list', required: false, collapsed: true, add_to_top: true,
+              summary: '{{fields.date}} · {{fields.title}}',
+              hint: key === 'reviews' ? '공개에 동의한 실제 후기만 등록하세요. 연락처 등 개인정보는 제외해 주세요.' : '제목과 본문을 입력한 뒤 게시하면 이 업소의 상세 페이지에 표시됩니다.',
+              fields: [
+                { name:'title', label:'제목', widget:'string' },
+                { name:'date', label:'게시일', widget:'datetime', time_format:false, format:'YYYY-MM-DD', date_format:'YYYY-MM-DD', default:new Date(Date.now()+9*3600000).toISOString().slice(0,10) },
+                { name:'image', label:'대표 이미지', widget:'image', required:false },
+                { name:'body', label:'본문', widget:'markdown' }
+              ]
+            }))
+          }))
         }]
       } });
     }
