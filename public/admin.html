@@ -13,6 +13,27 @@
     if (!window.CMS) {
       document.body.append('게시글 편집기를 불러오지 못했습니다. 페이지를 새로고침하세요.');
     } else {
+      CMS.registerEventListener({
+        name: 'preSave',
+        handler: ({entry}) => {
+          let data = entry.get('data');
+          if (!data || (!data.has('posts') && !data.has('reviews'))) return data;
+          for (const key of ['posts','reviews']) {
+            const items = data.get(key);
+            if (!items || typeof items.map !== 'function') continue;
+            const used = new Set();
+            data = data.set(key, items.reverse().map(item => {
+              let id = item.get('uid');
+              if (!/^[a-f0-9]{20}$/.test(id || '') || used.has(id)) {
+                id = crypto.randomUUID().replaceAll('-','').slice(0,20);
+              }
+              used.add(id);
+              return item.set('uid',id);
+            }).reverse());
+          }
+          return data;
+        }
+      });
       CMS.init({ config: {
         load_config_file: false,
         locale: 'ko',
@@ -56,6 +77,8 @@
               hint: key === 'reviews' ? '공개에 동의한 실제 후기만 등록하세요. 연락처 등 개인정보는 제외해 주세요.' : '제목과 본문을 입력한 뒤 게시하면 이 업소의 상세 페이지에 표시됩니다.',
               fields: [
                 { name:'title', label:'제목', widget:'string' },
+                { name:'uid', widget:'hidden', required:false },
+                { name:'description', label:'검색 설명', widget:'text', required:false, hint:'비워 두면 본문에서 자동으로 만듭니다. 게시 후 제목을 바꿔도 글 주소는 유지됩니다.' },
                 { name:'date', label:'게시일', widget:'datetime', time_format:false, format:'YYYY-MM-DD', date_format:'YYYY-MM-DD', default:new Date(Date.now()+9*3600000).toISOString().slice(0,10) },
                 { name:'image', label:'대표 이미지', widget:'image', required:false },
                 { name:'body', label:'본문', widget:'markdown' }
