@@ -60,8 +60,24 @@ export async function onRequestGet({ request, env, next }) {
   const image = typeof entry.image === 'string' && entry.image.startsWith('/cms-media/')
     ? '<img src="' + escapeAttribute(entry.image) + '" alt="">' : '';
 
+  const post = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': canonical + '#post',
+    url: canonical,
+    mainEntityOfPage: canonical,
+    headline: entry.title,
+    description: description || undefined,
+    datePublished: entry.date,
+    inLanguage: 'ko-KR',
+    publisher: { '@type': 'Organization', name: '강남 하이퍼블릭 가이드', url: site + '/' },
+    image: image ? new URL(entry.image, site).href : undefined
+  };
+  const jsonLd = '<script type="application/ld+json">' +
+    JSON.stringify(post).replaceAll('<', '\\u003c') + '</script>';
+
   return new HTMLRewriter()
-    .on('head', { element: el => el.append(metadata, { html: true }) })
+    .on('head', { element: el => el.append(metadata + jsonLd, { html: true }) })
     .on('title', { element: el => el.setInnerContent(entry.title + ' | 강남 하이퍼블릭 가이드') })
     .on('#post-title', { element: el => el.setInnerContent(entry.title) })
     .on('#post-status', { element: el => el.remove() })
