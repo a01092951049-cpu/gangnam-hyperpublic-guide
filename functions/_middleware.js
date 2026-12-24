@@ -54,7 +54,7 @@ function board(slug,all,url){
     const current=Math.max(1,Math.min(total,parseInt(url.searchParams.get(key),10)||1));
     const jump=(n,t)=>`<a href="${home(slug)}${n===1?'':'?'+key+'='+n}#${key}">${t}</a>`;
     const pager=total===1?'':`<div class="tools">${current>1?jump(current-1,'이전'):''}<span>${current} / ${total}</span>${current<total?jump(current+1,'다음'):''}</div>`;
-    return `<div id="${key}"><h3>${label} <small>${list.length}</small></h3>${list.slice((current-1)*perPage,current*perPage).map(link).join('')||'<p>등록된 '+(key==='posts'?'글이':'이용후기가')+' 없습니다.</p>'}${pager}</div>`;
+    return `<div id="${key}"><h3>${label} <small>${list.length}</small></h3>${list.slice((current-1)*perPage,current*perPage).map(link).join('')||'<p>등록된 '+(key==='posts'?'글이':'이용후기가')+' 없습니다.</p>'}${pager}${key==='reviews'?'<div class="tools"><a href="'+home(slug)+'reviews/">업소 후기 전체 보기</a><a href="/reviews/">모든 업소 후기</a></div>':''}</div>`;
   });
   return `<section id="venue-board" class="vb"><style>${css}</style><h2>${names[slug]} 소식과 이용후기</h2>${lists.join('')}</section>`;
 }
@@ -67,7 +67,7 @@ function article(p,all){
   const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:title,articleSection:label,description,mainEntityOfPage:url,url,inLanguage:'ko-KR',datePublished:date||undefined,image:image||undefined};
   const same=all.filter(x=>x.type===type),i=same.indexOf(p);
   const related=all.filter(x=>x!==p&&x!==same[i-1]&&x!==same[i+1]).slice(0,3);
-  const back=home(slug)+(i<perPage?'':'?'+type+'='+(Math.floor(i/perPage)+1))+'#'+type;
+  const back=type==="reviews"?home(slug)+"reviews/":home(slug)+(i<perPage?'':'?'+type+'='+(Math.floor(i/perPage)+1))+'#'+type;
   const meta=(k,v)=>`<meta property="og:${k}" content="${escape(v)}">`;
   const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(full)}</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${url}">
@@ -82,26 +82,50 @@ ${related.length?'<h2>함께 읽기</h2>'+related.map(link).join(''):''}</main>
 <script>document.getElementById('copy').onclick=async()=>{const msg=document.getElementById('notice');try{await navigator.clipboard.writeText('${url}');msg.textContent='주소를 복사했습니다.'}catch{msg.textContent='${url}'}}</script></body></html>`;
   return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
 }
-async function sitemap(ctx,txt){
+const archive=s=>s?home(s)+'reviews/':'/reviews/';
+async function collection(ctx,slug){
+ const keys=Object.keys(names), here=base+archive(slug);
+ const list=(await Promise.all((slug?[slug]:keys).map(s=>load(ctx,s)))).flat().filter(p=>p.type==='reviews').sort((a,b)=>b.date.localeCompare(a.date));
+ const title=(slug?names[slug]:'강남 하이퍼블릭')+' 이용후기';
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:here,mainEntity:{'@type':'ItemList',numberOfItems:list.length,itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:base+path(p)}))}};
+ const nav=['',...keys].map(s=>s===slug?'<strong>'+(names[s]||'전체')+'</strong>':'<a href="'+archive(s)+'">'+(names[s]||'전체')+'</a>').join('');
+ const cards=list.map(p=>link({...p,title:(slug?'':names[p.slug]+' · ')+p.title})).join('');
+ const info=(slug?[slug]:keys).map(s=>'<a href="'+home(s)+'">'+names[s]+' 안내 ↗</a>').join('');
+ return new Response(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 강남 하이퍼블릭 가이드</title><link rel="canonical" href="${here}"><meta name="description" content="${title} 모음입니다. 업소별 방문 후기를 최신순으로 읽고 각 업소의 위치와 이용 안내를 확인하세요."><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><style>body{background:#f7f5f0;padding:0 10px}${css}</style><main class="vb"><nav><a href="/">강남 하이퍼블릭 가이드</a> · <a href="/posts">전체 글</a></nav><h1>${title}</h1><nav class="tools">${nav}</nav><section class="story"><small>최신순 · 후기 ${list.length}편</small>${cards||'<p>아직 등록된 후기가 없습니다. 아래에서 업소별 위치와 이용 안내를 확인하세요.</p>'}</section><h2>업소 안내</h2><div class="tools">${info}</div></main></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
+}
+async function sitemap(ctx,txt,route){
+ if(route==='/sitemap-index.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['pages','reviews'].map(k=>'<sitemap><loc>'+base+'/'+k+'.xml</loc></sitemap>').join('')+'</sitemapindex>',{headers:{'Content-Type':'application/xml'}});
+
   const slugs=Object.keys(names);
   const groups=await Promise.all(slugs.map(s=>load(ctx,s)));
   let entries=fallback;
-  try{
+  if(route!=='/reviews.xml')try{
     const res=await fetch('https://api.github.com/repos/a01092951049-cpu/gangnam-hyperpublic-guide/contents/public/cms-posts?ref=main',{headers:{'User-Agent':'Guide-Sitemap'},signal:AbortSignal.timeout(3500)});
     if(res.ok){
       const items=await res.json();
       if(Array.isArray(items))entries=items.filter(x=>x.type==='file'&&/^[\p{L}\p{N}][\p{L}\p{N}\p{M}·._-]{0,219}\.json$/u.test(x.name)).map(x=>x.name.slice(0,-5));
     }
   } catch {}
-  const urls=[...new Set(['/', '/posts',...entries.map(s=>'/posts?article='+encodeURIComponent(s)),...slugs.map(home),...groups.flat().map(path)])].map(p=>base+p);
+  const urls=[...new Set(['/', '/posts','/reviews/',...slugs.map(archive),...entries.map(s=>'/posts?article='+encodeURIComponent(s)),...slugs.map(home),...groups.flat().map(path)])].filter(p=>route==='/reviews.xml'?p.includes('/reviews/'):route==='/pages.xml'?!p.includes('/reviews/'):true).map(p=>base+p);
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>';
   return new Response(txt?urls.join('\n')+'\n':xml,{headers:{'Content-Type':(txt?'text/plain':'application/xml')+'; charset=utf-8','Cache-Control':'public, max-age=120'}});
 }
 const missing=()=>new Response('해당 글을 찾을 수 없습니다.',{status:404,headers:{'X-Robots-Tag':'noindex'}});
 export async function onRequestGet(ctx){
   const url=new URL(ctx.request.url), route=url.pathname;
-  if(route==='/sitemap.xml'||route==='/sitemap.txt'){
-    try{return await sitemap(ctx,route.endsWith('.txt'))}catch{return ctx.next()}
+  if(route==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin.html\nDisallow: /api/\n\nSitemap: '+base+'/sitemap-index.xml\n');
+ if(['/','/posts','/posts.html'].includes(route)){
+ const r=await ctx.next();
+ if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return r;
+ return new HTMLRewriter().on('h1',{element:e=>e.after('<div style="margin:16px 0"><a style="display:inline-block;background:#193145;color:white;padding:10px 18px;border-radius:9px;font:600 15px system-ui" href="/reviews/">업소별 이용후기 →</a></div>',{html:true})}).transform(r);
+ }
+ const match=route.match(/^\/(?:venues\/([^/]+)\/)?reviews\/?$/);
+ if(match&&(!match[1]||Object.hasOwn(names,match[1]))){
+ if(!route.endsWith('/'))return Response.redirect(base+route+'/',301);
+ try{return await collection(ctx,match[1]||'')}catch{return new Response('잠시 후 다시 시도해 주세요.',{status:503})}
+ }
+ if(['/sitemap.xml','/sitemap.txt','/sitemap-index.xml','/pages.xml','/reviews.xml'].includes(route)){
+    try{return await sitemap(ctx,route.endsWith('.txt'),route)}catch{return new Response('Unavailable',{status:503})}
   }
   const m=route.match(/^\/venues\/([^/]+)(?:\/(posts|reviews)(?:\/([^/]+))?\/?|\/(?:index\.html)?|)$/);
   if(!m||(!Object.hasOwn(names,m[1])&&m[1]!=='elite'))return ctx.next();
@@ -127,4 +151,11 @@ export async function onRequestGet(ctx){
     } catch{console.warn('Board unavailable',slug)}
   }
   return rewriter.transform(res);
+}
+
+export async function onRequestHead(ctx){
+ const route=new URL(ctx.request.url).pathname;
+ if(!/^\/(?:robots\.txt|sitemap\.txt|(?:sitemap(?:-index)?|pages|reviews)\.xml|(?:venues\/[^/]+\/)?reviews(?:\/.*)?)$/.test(route))return ctx.next();
+ const r=await onRequestGet(ctx);
+ return new Response(null,{status:r.status,headers:r.headers});
 }
