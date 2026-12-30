@@ -114,6 +114,9 @@ async function sitemap(ctx,txt,route){
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>';
   return new Response(txt?urls.join('\n')+'\n':xml,{headers:{'Content-Type':(txt?'text/plain':'application/xml')+'; charset=utf-8','Cache-Control':'public, max-age=120'}});
 }
+function canonicalPage(rewriter,href){
+ return rewriter.on('link[rel="canonical"]',{element:e=>e.remove()}).on('head',{element:e=>e.append('<link rel="canonical" href="'+escape(base+href)+'">',{html:true})});
+}
 const missing=()=>new Response('해당 글을 찾을 수 없습니다.',{status:404,headers:{'X-Robots-Tag':'noindex'}});
 export async function onRequestGet(ctx){
   const url=new URL(ctx.request.url), route=url.pathname;
@@ -142,7 +145,7 @@ export async function onRequestGet(ctx){
  }});
  if(cards&&route==='/')rewrite.on('#guide-library-title',{element:e=>e.before('<h2>최근 게시글</h2><div class="cards">'+cards+'</div>',{html:true})});
  if(cards&&route!=='/'&&cards.split('<article>').length-1===slugs.length)rewrite.on('#initial-posts',{element:e=>e.setInnerContent(cards,{html:true})});
- return rewrite.on('h1',{element:e=>e.after('<div style="margin:16px 0"><a style="display:inline-block;background:#193145;color:white;padding:10px 18px;border-radius:9px;font:600 15px system-ui" href="/reviews/">업소별 이용후기 →</a></div>',{html:true})}).transform(r);
+ return canonicalPage(rewrite,route==='/'?'/':'/posts').on('h1',{element:e=>e.after('<div style="margin:16px 0"><a style="display:inline-block;background:#193145;color:white;padding:10px 18px;border-radius:9px;font:600 15px system-ui" href="/reviews/">업소별 이용후기 →</a></div>',{html:true})}).transform(r);
  }
  const match=route.match(/^\/(?:venues\/([^/]+)\/)?reviews\/?$/);
  if(match&&(!match[1]||Object.hasOwn(names,match[1]))){
@@ -175,7 +178,7 @@ export async function onRequestGet(ctx){
       rewriter.on('main',{element:el=>el.append(content,{html:true})});
     } catch{console.warn('Board unavailable',slug)}
   }
-  return rewriter.transform(res);
+  return canonicalPage(rewriter,home(slug)).transform(res);
 }
 
 export async function onRequestHead(ctx){
