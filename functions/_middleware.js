@@ -2,7 +2,7 @@ import MarkdownIt from './_markdown-it.js';
 const names={"running-rabbit":"달토 (달리는토끼)","you-and-me":"유앤미","aura":"아우라","signet":"시그넷","dopamine":"도파민"};
 const md = new MarkdownIt({html:false});
 const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fallback=["2026-12-03-강남-하이퍼블릭-1부와-2부-예약-시간에-따라-확인할-것","2026-12-03-강남-하이퍼블릭-가격표-읽는-법-주대·tc·룸티와-2인-비용-예시","2026-12-07-bill-and-extras","2026-12-07-compare-venues","2026-12-07-dalto-samjeong-hotel","2026-12-07-deposit-cancellation","2026-12-07-group-reservation","2026-12-07-reservation-checklist","2026-12-07-seolleung-elite-dopamine","2026-12-07-you-and-me-tirol-hotel","2026-12-15-four-person-cost","2026-12-23-강남-하이퍼블릭-자정-예약-금요일-밤-12시-반은-언제일까"];
+const fallback=["2026-12-03-강남-하이퍼블릭-1부와-2부-예약-시간에-따라-확인할-것","2026-12-03-강남-하이퍼블릭-가격표-읽는-법-주대·tc·룸티와-2인-비용-예시","2026-12-07-bill-and-extras","2026-12-07-compare-venues","2026-12-07-dalto-samjeong-hotel","2026-12-07-deposit-cancellation","2026-12-07-group-reservation","2026-12-07-reservation-checklist","2026-12-07-seolleung-elite-dopamine","2026-12-07-you-and-me-tirol-hotel","2026-12-15-four-person-cost","2026-12-23-강남-하이퍼블릭-자정-예약-금요일-밤-12시-반은-언제일까","2026-12-29-review-checklist","2026-12-31-group-split"];
 const base='https://gangnam-hyperpublic-guide.pages.dev';
 const types={posts:'일반 글', reviews:'이용후기'};
 const perPage=8;
@@ -93,19 +93,23 @@ async function collection(ctx,slug){
  const info=(slug?[slug]:keys).map(s=>'<a href="'+home(s)+'">'+names[s]+' 안내 ↗</a>').join('');
  return new Response(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 강남 하이퍼블릭 가이드</title><link rel="canonical" href="${here}"><meta name="description" content="${title} 모음입니다. 업소별 방문 후기를 최신순으로 읽고 각 업소의 위치와 이용 안내를 확인하세요."><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><style>body{background:#f7f5f0;padding:0 10px}${css}</style><main class="vb"><nav><a href="/">강남 하이퍼블릭 가이드</a> · <a href="/posts">전체 글</a></nav><h1>${title}</h1><nav class="tools">${nav}</nav><section class="story"><small>최신순 · 후기 ${list.length}편</small>${cards||'<p>아직 등록된 후기가 없습니다. 아래에서 업소별 위치와 이용 안내를 확인하세요.</p>'}</section><h2>업소 안내</h2><div class="tools">${info}</div></main></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
-async function sitemap(ctx,txt,route){
- if(route==='/sitemap-index.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['pages','reviews'].map(k=>'<sitemap><loc>'+base+'/'+k+'.xml</loc></sitemap>').join('')+'</sitemapindex>',{headers:{'Content-Type':'application/xml'}});
-
-  const slugs=Object.keys(names);
-  const groups=await Promise.all(slugs.map(s=>load(ctx,s)));
+async function slugsForPosts(){
   let entries=fallback;
-  if(route!=='/reviews.xml')try{
-    const res=await fetch('https://api.github.com/repos/a01092951049-cpu/gangnam-hyperpublic-guide/contents/public/cms-posts?ref=main',{headers:{'User-Agent':'Guide-Sitemap'},signal:AbortSignal.timeout(3500)});
+  try{
+    const res=await fetch('https://api.github.com/repos/a01092951049-cpu/gangnam-hyperpublic-guide/contents/public/cms-posts?ref=main',{headers:{'User-Agent':'Guide-Sitemap'},signal:AbortSignal.timeout(1500)});
     if(res.ok){
       const items=await res.json();
       if(Array.isArray(items))entries=items.filter(x=>x.type==='file'&&/^[\p{L}\p{N}][\p{L}\p{N}\p{M}·._-]{0,219}\.json$/u.test(x.name)).map(x=>x.name.slice(0,-5));
     }
   } catch {}
+  return entries.length?entries:fallback;
+}
+async function sitemap(ctx,txt,route){
+ if(route==='/sitemap-index.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['pages','reviews'].map(k=>'<sitemap><loc>'+base+'/'+k+'.xml</loc></sitemap>').join('')+'</sitemapindex>',{headers:{'Content-Type':'application/xml'}});
+
+  const slugs=Object.keys(names);
+  const groups=await Promise.all(slugs.map(s=>load(ctx,s)));
+  const entries=route==='/reviews.xml'?[]:await slugsForPosts();
   const urls=[...new Set(['/', '/posts','/reviews/',...slugs.map(archive),...entries.map(s=>'/posts?article='+encodeURIComponent(s)),...slugs.map(home),...groups.flat().map(path)])].filter(p=>route==='/reviews.xml'?p.includes('/reviews/'):route==='/pages.xml'?!p.includes('/reviews/'):true).map(p=>base+p);
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>';
   return new Response(txt?urls.join('\n')+'\n':xml,{headers:{'Content-Type':(txt?'text/plain':'application/xml')+'; charset=utf-8','Cache-Control':'public, max-age=120'}});
@@ -113,11 +117,32 @@ async function sitemap(ctx,txt,route){
 const missing=()=>new Response('해당 글을 찾을 수 없습니다.',{status:404,headers:{'X-Robots-Tag':'noindex'}});
 export async function onRequestGet(ctx){
   const url=new URL(ctx.request.url), route=url.pathname;
-  if(route==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin.html\nDisallow: /api/\n\nSitemap: '+base+'/sitemap-index.xml\n');
+  if(route==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin.html\nDisallow: /api/\n\nSitemap: '+base+'/sitemap-index.xml\nSitemap: '+base+'/sitemap.xml\n');
  if(['/','/posts','/posts.html'].includes(route)){
  const r=await ctx.next();
  if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return r;
- return new HTMLRewriter().on('h1',{element:e=>e.after('<div style="margin:16px 0"><a style="display:inline-block;background:#193145;color:white;padding:10px 18px;border-radius:9px;font:600 15px system-ui" href="/reviews/">업소별 이용후기 →</a></div>',{html:true})}).transform(r);
+ if(url.searchParams.has('article'))return r;
+ const slugs=await slugsForPosts();
+ const sorted=slugs.slice().sort().reverse();
+ const cards=(await Promise.all(sorted.slice(0,route==='/'?3:20).map(async id=>{
+   try{
+     const suffix=encodeURIComponent(id);
+     const response=await ctx.env.ASSETS.fetch(new URL('/cms-posts/'+suffix+'.json',url));
+     if(!response.ok)return '';
+     const p=await response.json();
+     if(!p.title||!p.body)return '';
+     const date=/^\d{4}-\d{2}-\d{2}/.exec(p.date)?.[0]||'';
+     return '<article><h2><a href="/posts?article='+suffix+'">'+escape(p.title)+'</a></h2><time>'+date+'</time></article>';
+   }catch{return ''}
+ }))).join('');
+ const rewrite=new HTMLRewriter().on('a[href]',{element(e){
+   const link=e.getAttribute('href');
+   if(/^\/?venues\/[a-z-]+\/index\.html$/.test(link))e.setAttribute('href','/'+link.replace(/^\//,'').slice(0,-10));
+   if(link==='posts.html'||link==='/posts.html')e.setAttribute('href','/posts');
+ }});
+ if(cards&&route==='/')rewrite.on('#guide-library-title',{element:e=>e.before('<h2>최근 게시글</h2><div class="cards">'+cards+'</div>',{html:true})});
+ if(cards&&route!=='/'&&cards.split('<article>').length-1===slugs.length)rewrite.on('#initial-posts',{element:e=>e.setInnerContent(cards,{html:true})});
+ return rewrite.on('h1',{element:e=>e.after('<div style="margin:16px 0"><a style="display:inline-block;background:#193145;color:white;padding:10px 18px;border-radius:9px;font:600 15px system-ui" href="/reviews/">업소별 이용후기 →</a></div>',{html:true})}).transform(r);
  }
  const match=route.match(/^\/(?:venues\/([^/]+)\/)?reviews\/?$/);
  if(match&&(!match[1]||Object.hasOwn(names,match[1]))){
